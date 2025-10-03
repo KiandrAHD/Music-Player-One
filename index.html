@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mini Player — DJ Tante Culik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #app.dark-mode {
+            background-color: #0c1425;
+            color: #eef2ff;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.92);
+        }
+
+        #app.dark-mode .card {
+            background-color: rgba(12, 15, 28, 0.78);
+            color: #e5edf8;
+        }
+
+        #lyrics {
+            min-height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .lyric {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .35s ease, transform .35s ease;
+        }
+
+        .lyric.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"
+        class="min-h-screen flex items-center justify-center p-6 bg-white text-black transition-colors duration-500">
+        <div class="w-full max-w-xl card rounded-2xl shadow-lg p-6">
+            <div class="flex flex-col items-center gap-4">
+                <img src="aset/foto.jpg" alt="Cover" class="w-60 h-60 object-cover rounded-xl shadow-md">
+                <div class="text-center">
+                    <h1 class="text-2xl font-bold">DJ Tante Culik Aku Dong</h1>
+                    <p class="text-smm text-gray-600">By Kiandra</p>
+                </div>
+                <div id="lyrics" class="text-center text-lg font-semibold my-4">🎶 Lirik akan muncul di sini saat kamu
+                    menekan Play</div>
+                <audio id="player" class="w-full" controls>
+                    <source src="aset/tantee.mp3" type="audio/mpeg" />
+                </audio>
+                <div class="flex justify-between w-full mt-3">
+                    <button id="toggleMode" class="px-4 py-2 rounded-xl bg-gray-800 text-white">🌙 Dark Mode</button>
+                    <div class="text-sm text-gray-500 self-center">Tip: klik Play untuk sinkron lirik</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lirik -->
+    <script src="aset/lirik.js"></script>
+    <!-- Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
